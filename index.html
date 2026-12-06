@@ -14,7 +14,7 @@
 <header class="top"><div class="wrap nav">
   <div class="brand">ỐNG CHUYÊN DỤNG <span>ĐK</span></div>
   <nav class="navlinks"><a href="#home">Trang chủ</a><a href="#products">Sản phẩm</a><a href="#orders">Đơn hàng</a><a href="#support">Hỗ trợ</a></nav>
-  <div class="navright"><button id="accountBtn" onclick="openAccount()">Đăng nhập</button></div>
+  <div class="navright"><button id="adminNavBtn" class="secondary hidden" onclick="openAdmin()">Quản trị</button><button id="accountBtn" onclick="openAccount()">Đăng nhập</button></div>
 </div></header>
 <main class="wrap">
 <section id="home" class="hero">
@@ -23,47 +23,224 @@
 </section>
 <section id="products"><div class="sectionHead"><div><div class="eyebrow">DANH MỤC HÀNG</div><h2>Sản phẩm</h2></div><span class="muted">Giá sản phẩm chưa gồm phí ship 30.000 ₫/đơn.</span></div><div class="filters" id="filters"><button class="active" data-filter="all">Tất cả</button><button data-filter="vo">Vỏ Trứng</button><button data-filter="ong">Ống Chuyên Dụng ĐK</button><button data-filter="kich">Kích Điện tử 300m</button></div><div class="grid" id="productGrid"></div></section>
 <section id="orders"><div class="sectionHead"><div><div class="eyebrow">THEO DÕI MUA HÀNG</div><h2>Đơn hàng của tôi</h2></div></div><div class="panel" id="myOrders"><p class="muted">Đăng nhập để xem đơn hàng và địa chỉ giao hàng.</p></div></section>
-<section id="support"><div class="sectionHead"><div><div class="eyebrow">LIÊN HỆ</div><h2>Trung tâm hỗ trợ</h2></div></div><div class="panel"><p>Liên hệ Zalo quản trị viên: <a style="color:var(--accent)" href="https://zalo.me/0344771782" target="_blank" rel="noopener">0344771782</a></p><p class="muted">Khi liên hệ, vui lòng gửi mã đơn hàng để shop hỗ trợ nhanh hơn.</p></div></section>
+<section id="support"><div class="sectionHead"><div><div class="eyebrow">LIÊN HỆ</div><h2>Trung tâm hỗ trợ</h2></div></div><div class="panel"><p>Liên hệ Zalo quản trị viên: <a id="contactZalo" style="color:var(--accent)" href="https://zalo.me/0344771782" target="_blank" rel="noopener">0344771782</a></p><p id="contactEmailText" class="muted">Khi liên hệ, vui lòng gửi mã đơn hàng để shop hỗ trợ nhanh hơn.</p></div></section>
+<section id="adminSection" class="hidden"><div class="sectionHead"><div><div class="eyebrow">CMS • AUTH • RBAC</div><h2>Bảng điều khiển quản trị</h2></div><span id="adminRoleLabel" class="status ok"></span></div>
+ <div class="panel">
+  <div class="notice">Chỉ tài khoản có vai trò Admin hoặc Super Admin mới được chỉnh sửa nội dung. Chỉ Super Admin được cấp/thu hồi quyền Admin và xem danh sách quản trị.</div>
+  <h3>Nội dung website</h3>
+  <div class="formgrid">
+   <div><label>Tiêu đề website</label><input id="cms_site_title"></div>
+   <div><label>Tên thương hiệu</label><input id="cms_brand_name"></div>
+   <div><label>Dòng giới thiệu nhỏ</label><input id="cms_eyebrow"></div>
+   <div><label>Tiêu đề khối bên phải</label><input id="cms_side_title"></div>
+   <div class="full"><label>Nội dung giới thiệu chính</label><textarea id="cms_hero_text"></textarea></div>
+   <div class="full"><label>Nội dung khối bên phải</label><textarea id="cms_side_text"></textarea></div>
+   <div><label>Tiêu đề danh mục</label><input id="cms_products_title"></div>
+   <div><label>Mô tả danh mục</label><input id="cms_products_subtitle"></div>
+   <div><label>Tên người liên hệ</label><input id="cms_contact_name"></div>
+   <div><label>Email liên hệ</label><input id="cms_contact_email" type="email"></div>
+   <div><label>Số điện thoại / Zalo</label><input id="cms_contact_phone"></div>
+   <div><label>Màu nhấn (#hex)</label><input id="cms_accent_color" placeholder="#36d6b5"></div>
+   <div class="full"><label>Thông báo cuối trang</label><textarea id="cms_notice_text"></textarea></div>
+   <div class="full"><label>Ảnh banner (tải ảnh JPG/PNG/WebP/GIF, tối đa 5 MB)</label><input id="cms_banner_file" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><p id="cms_banner_status" class="mini"></p></div>
+  </div>
+  <div class="inline" style="margin-top:14px"><button onclick="saveSiteSettings()">Lưu nội dung website</button><button class="secondary" onclick="loadSiteSettings()">Tải lại nội dung</button></div>
+  <div id="cmsBannerPreview" style="margin-top:12px"></div>
+  <div id="superAdminTools" class="hidden">
+   <hr style="border-color:var(--line);margin:22px 0"><h3>Quản lý Admin</h3>
+   <label>Gmail tài khoản đã đăng ký</label><input id="adminTargetEmail" type="email" placeholder="admin@example.com">
+   <div class="inline" style="margin-top:10px"><button onclick="grantAdmin()">Cấp quyền Admin</button><button class="danger" onclick="revokeAdmin()">Thu hồi quyền Admin</button><button class="secondary" onclick="listAdmins()">Tải danh sách Admin</button></div>
+   <div id="adminList" class="tableWrap" style="margin-top:12px"></div>
+  </div>
+ </div>
+</section>
 </main>
-<footer class="footer"><div class="wrap">© <span id="year"></span> Ống Chuyên Dụng ĐK · Zalo hỗ trợ 0344771782<br><span class="mini">Bản mẫu: dữ liệu cửa hàng hiện vẫn lưu cục bộ trên thiết bị. <span id="supabaseStatus">Đang kiểm tra cấu hình Supabase…</span></span></div></footer>
+<footer class="footer"><div class="wrap">© <span id="year"></span> Ống Chuyên Dụng ĐK · Zalo hỗ trợ 0344771782<br><span class="mini">Nội dung CMS lưu trên Supabase; dữ liệu sản phẩm/đơn hàng của bản mẫu hiện vẫn lưu cục bộ trên thiết bị. <span id="supabaseStatus">Đang kiểm tra cấu hình Supabase…</span></span></div></footer>
 <div id="modalRoot" class="hidden"></div><div id="toast" class="toast hidden"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// Supabase client configuration (publishable key is intended for browser use).
-const SUPABASE_URL = 'https://ywdlxzuhsuaemmrwyubn.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_6GCvtyoOr7dib7Z6zA6oEg_cfxdZrS1';
+// Supabase client: dùng publishable key ở trình duyệt; tuyệt đối không dùng service_role.
+const SUPABASE_URL = 'https://qllgrfesumlszdghebsl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_LhX9IXWqwWwd_2zIz5kcyg_oiaPtSoW';
 const supabaseClient = window.supabase?.createClient
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
   : null;
 window.supabaseClient = supabaseClient;
+
+let authEmail = '';
+let siteRole = 'customer';
+let siteSettings = null;
+
+const DEFAULT_SITE_SETTINGS = {
+  id: 1, site_title: 'Ống Chuyên Dụng ĐK', brand_name: 'ỐNG CHUYÊN DỤNG ĐK',
+  eyebrow: 'CỬA HÀNG • ĐẶT HÀNG TRỰC TUYẾN',
+  hero_text: 'Chọn đúng loại sản phẩm, ghi rõ địa chỉ nhận hàng và ghi chú để shop xử lý đơn nhanh chóng.',
+  side_title: 'Đặt hàng dễ dàng',
+  side_text: 'Đăng nhập để theo dõi đơn hàng, địa chỉ giao hàng và trạng thái xử lý.',
+  products_title: 'Sản phẩm',
+  products_subtitle: 'Giá sản phẩm chưa gồm phí ship 30.000 ₫/đơn.',
+  contact_name: 'Quản trị website', contact_email: 'caovanphongthu@gmail.com',
+  contact_phone: '0344771782', accent_color: '#36d6b5', banner_url: '',
+  notice_text: 'Phí ship toàn quốc 30.000 ₫/đơn. Shop sẽ xác nhận đơn hàng trước khi xử lý.'
+};
+
+async function refreshAuthAndRole() {
+  if (!supabaseClient) return;
+  const { data: { session } = {} } = await supabaseClient.auth.getSession();
+  authEmail = session?.user?.email || '';
+  currentUser = session?.user?.user_metadata?.full_name || authEmail || '';
+  if (session?.user) {
+    const { data, error } = await supabaseClient.rpc('get_my_role');
+    siteRole = error ? 'customer' : (data || 'customer');
+  } else {
+    siteRole = 'customer';
+  }
+  renderAll();
+  updateAdminVisibility();
+}
 if (supabaseClient) {
-  supabaseClient.auth.getSession().then(({data}) => {
-    const sessionUser=data?.session?.user;
-    if(sessionUser){
-      currentUser=sessionUser.user_metadata?.username || sessionUser.email?.split('@')[0] || '';
-      localStorage.setItem('ongdk_user',currentUser);
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    setTimeout(async () => {
+      authEmail = session?.user?.email || '';
+      currentUser = session?.user?.user_metadata?.full_name || authEmail || '';
+      if (session?.user) {
+        const { data, error } = await supabaseClient.rpc('get_my_role');
+        siteRole = error ? 'customer' : (data || 'customer');
+      } else siteRole = 'customer';
       renderAll();
-    }
+      updateAdminVisibility();
+    }, 0);
   });
 }
 
-
-// This checks whether the public client can reach the expected profiles table.
-// It does not migrate the existing localStorage store data into Supabase.
 async function checkSupabaseConnection() {
   const status = document.getElementById('supabaseStatus');
   if (!supabaseClient) {
     if (status) status.textContent = 'Không tải được thư viện Supabase; kiểm tra kết nối mạng.';
     return;
   }
-  try {
-    const { error } = await supabaseClient.from('profiles').select('id').limit(1);
-    if (status) status.textContent = error
-      ? 'Đã cấu hình URL/key nhưng chưa truy vấn được bảng profiles. Hãy chạy SQL tạo bảng và kiểm tra RLS.'
-      : 'Đã kết nối Supabase; dữ liệu cửa hàng vẫn cần tích hợp/migrate riêng.';
-  } catch (_) {
-    if (status) status.textContent = 'Chưa kiểm tra được Supabase. Hãy kiểm tra mạng và cấu hình bảng.';
+  const { error } = await supabaseClient.from('site_settings').select('id').eq('id', 1).maybeSingle();
+  if (status) status.textContent = error
+    ? 'Đã có cấu hình Supabase nhưng chưa đọc được site_settings. Hãy chạy SQL CMS/RBAC và kiểm tra RLS.'
+    : 'Đã kết nối Supabase CMS.';
+}
+
+async function loadSiteSettings() {
+  if (!supabaseClient) return;
+  const { data, error } = await supabaseClient.from('site_settings').select('*').eq('id', 1).maybeSingle();
+  if (error) {
+    console.warn(error);
+    toast('Không tải được nội dung CMS: ' + error.message);
+    return;
   }
+  siteSettings = { ...DEFAULT_SITE_SETTINGS, ...(data || {}) };
+  applySiteSettings();
+  fillCmsForm();
+}
+function applySiteSettings() {
+  const s = siteSettings || DEFAULT_SITE_SETTINGS;
+  document.title = s.site_title || DEFAULT_SITE_SETTINGS.site_title;
+  document.querySelector('.brand').innerHTML = esc(s.brand_name || DEFAULT_SITE_SETTINGS.brand_name);
+  document.querySelector('.heroMain .eyebrow').textContent = s.eyebrow || '';
+  document.querySelector('.heroMain h1').textContent = s.site_title || '';
+  document.querySelector('.heroMain > p').textContent = s.hero_text || '';
+  document.querySelector('.heroSide strong').textContent = s.side_title || '';
+  document.querySelector('.heroSide > p').textContent = s.side_text || '';
+  document.querySelector('#products h2').textContent = s.products_title || 'Sản phẩm';
+  document.querySelector('#products .sectionHead > span').textContent = s.products_subtitle || '';
+  document.querySelector('.heroSide .notice').textContent = s.notice_text || '';
+  const phone = (s.contact_phone || '').trim();
+  const zalo = document.getElementById('contactZalo');
+  if (zalo) { zalo.textContent = phone || 'Liên hệ'; zalo.href = phone ? 'https://zalo.me/' + phone.replace(/\D/g, '') : '#'; }
+  const emailText = document.getElementById('contactEmailText');
+  if (emailText) emailText.textContent = (s.contact_name || '') + (s.contact_email ? ' · ' + s.contact_email : '');
+  if (/^#[0-9a-fA-F]{6}$/.test(s.accent_color || '')) document.documentElement.style.setProperty('--accent', s.accent_color);
+  const preview = document.getElementById('cmsBannerPreview');
+  if (preview) preview.innerHTML = s.banner_url ? `<img src="${esc(s.banner_url)}" alt="Banner website" style="max-width:100%;max-height:220px;border-radius:12px">` : '';
+}
+function fillCmsForm() {
+  const s = siteSettings || DEFAULT_SITE_SETTINGS;
+  const fields = {
+    cms_site_title:'site_title', cms_brand_name:'brand_name', cms_eyebrow:'eyebrow',
+    cms_side_title:'side_title', cms_hero_text:'hero_text', cms_side_text:'side_text',
+    cms_products_title:'products_title', cms_products_subtitle:'products_subtitle',
+    cms_contact_name:'contact_name', cms_contact_email:'contact_email',
+    cms_contact_phone:'contact_phone', cms_accent_color:'accent_color',
+    cms_notice_text:'notice_text'
+  };
+  Object.entries(fields).forEach(([id,key]) => { const el=document.getElementById(id); if(el) el.value=s[key] ?? ''; });
+  const status=document.getElementById('cms_banner_status');
+  if(status) status.textContent=s.banner_url ? 'Đã có banner được lưu.' : 'Chưa tải banner.';
+}
+async function saveSiteSettings() {
+  if (!['admin','super_admin'].includes(siteRole)) return toast('Bạn không có quyền chỉnh sửa website.');
+  const fields = {
+    site_title:'cms_site_title', brand_name:'cms_brand_name', eyebrow:'cms_eyebrow',
+    side_title:'cms_side_title', hero_text:'cms_hero_text', side_text:'cms_side_text',
+    products_title:'cms_products_title', products_subtitle:'cms_products_subtitle',
+    contact_name:'cms_contact_name', contact_email:'cms_contact_email',
+    contact_phone:'cms_contact_phone', accent_color:'cms_accent_color',
+    notice_text:'cms_notice_text'
+  };
+  const payload={id:1,updated_at:new Date().toISOString()};
+  Object.entries(fields).forEach(([key,id]) => payload[key]=document.getElementById(id).value.trim());
+  if (!/^#[0-9a-fA-F]{6}$/.test(payload.accent_color)) return toast('Màu nhấn phải có dạng #RRGGBB.');
+  const file=document.getElementById('cms_banner_file').files[0];
+  if(file) {
+    if(file.size>5*1024*1024) return toast('Ảnh banner vượt quá 5 MB.');
+    if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)) return toast('Định dạng ảnh không được hỗ trợ.');
+    const path=`banners/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+    const {error:uploadError}=await supabaseClient.storage.from('site-assets').upload(path,file,{upsert:true,contentType:file.type});
+    if(uploadError) return toast('Tải banner thất bại: '+uploadError.message);
+    const {data}=supabaseClient.storage.from('site-assets').getPublicUrl(path);
+    payload.banner_url=data.publicUrl;
+  } else if(siteSettings?.banner_url) payload.banner_url=siteSettings.banner_url;
+  payload.updated_by=(await supabaseClient.auth.getUser()).data.user?.id || null;
+  const {error}=await supabaseClient.from('site_settings').upsert(payload,{onConflict:'id'});
+  if(error) return toast('Lưu CMS thất bại: '+error.message);
+  await loadSiteSettings();
+  toast('Đã lưu nội dung website lên Supabase.');
+}
+function updateAdminVisibility() {
+  const allowed=['admin','super_admin'].includes(siteRole);
+  document.getElementById('adminNavBtn')?.classList.toggle('hidden',!allowed);
+  document.getElementById('adminSection')?.classList.toggle('hidden',!allowed);
+  document.getElementById('superAdminTools')?.classList.toggle('hidden',siteRole!=='super_admin');
+  const role=document.getElementById('adminRoleLabel');
+  if(role) role.textContent=siteRole==='super_admin'?'SUPER ADMIN':'ADMIN';
+}
+function openAdmin() {
+  if(!['admin','super_admin'].includes(siteRole)) return toast('Bạn không có quyền truy cập.');
+  document.getElementById('adminSection').classList.remove('hidden');
+  loadSiteSettings();
+  if(siteRole==='super_admin') listAdmins();
+  location.hash='#adminSection';
+}
+async function grantAdmin() {
+  if(siteRole!=='super_admin') return toast('Chỉ Super Admin được cấp quyền.');
+  const email=document.getElementById('adminTargetEmail').value.trim();
+  if(!email) return toast('Nhập Gmail đã đăng ký.');
+  const {data,error}=await supabaseClient.rpc('grant_admin_by_email',{target_email:email});
+  if(error) return toast('Cấp quyền thất bại: '+error.message);
+  toast(data || 'Đã cấp quyền Admin.');
+  listAdmins();
+}
+async function revokeAdmin() {
+  if(siteRole!=='super_admin') return toast('Chỉ Super Admin được thu hồi quyền.');
+  const email=document.getElementById('adminTargetEmail').value.trim();
+  if(!email) return toast('Nhập Gmail Admin cần thu hồi.');
+  if(!confirm('Bạn chắc chắn muốn thu hồi quyền Admin của '+email+'?')) return;
+  const {data,error}=await supabaseClient.rpc('revoke_admin_by_email',{target_email:email});
+  if(error) return toast('Thu hồi thất bại: '+error.message);
+  toast(data || 'Đã thu hồi quyền Admin.');
+  listAdmins();
+}
+async function listAdmins() {
+  if(siteRole!=='super_admin') return;
+  const root=document.getElementById('adminList');
+  const {data,error}=await supabaseClient.rpc('list_admin_accounts');
+  if(error) { root.textContent='Không tải được danh sách: '+error.message; return; }
+  root.innerHTML=`<table><thead><tr><th>Email</th><th>Vai trò</th><th>Ngày tạo</th></tr></thead><tbody>${(data||[]).map(a=>`<tr><td>${esc(a.email)}</td><td>${esc(a.role)}</td><td>${new Date(a.created_at).toLocaleString('vi-VN')}</td></tr>`).join('')}</tbody></table>`;
 }
 
 const KEY='ongdk_demo_v1';
@@ -72,51 +249,44 @@ const DEFAULT_PRODUCTS=[
  {id:'ong',name:'Ống Chuyên Dụng ĐK',image:'ong-chuyen-dung-1.jpg',images:['ong-chuyen-dung-1.jpg','ong-chuyen-dung-2.jpg'],description:'Ống chuyên dụng theo kích thước.',active:true,variants:[{name:'3ing',price:130000,stock:50},{name:'4ing',price:220000,stock:50},{name:'5ing',price:320000,stock:50},{name:'6ing',price:400000,stock:50}]},
  {id:'kich',name:'Kích Điện tử 300m',image:'kich-dien-tu-1.jpg',images:['kich-dien-tu-1.jpg','kich-dien-tu-2.jpg','kich-dien-tu-3.jpg'],description:'Bộ kích điện tử điều khiển từ xa tầm xa 300m.',active:true,variants:[{name:'1 kênh',price:220000,stock:50},{name:'4 kênh',price:350000,stock:50},{name:'8 kênh',price:600000,stock:50}]}
 ]
-let db=loadDB(), currentUser=localStorage.getItem('ongdk_user')||'', activeFilter='all';
+let db=loadDB(), currentUser='', activeFilter='all';
 function loadDB(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.products){for(const p of DEFAULT_PRODUCTS){const saved=d.products.find(x=>x.id===p.id);if(!saved)d.products.push(JSON.parse(JSON.stringify(p)));else if(p.id==='kich'){saved.image=p.image;saved.images=[...p.images]}}delete d.topups;d.users=(d.users||[]).map(u=>{delete u.balance;return u});return d}}catch(e){}return {products:JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)),users:[],orders:[]}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function money(n){return Number(n||0).toLocaleString('vi-VN')+' ₫'}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2800)}
-function user(){return db.users.find(u=>u.username===currentUser)}
-function usernameEmail(username){return username.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@users.romino210.local'}
 async function openAccount(){
  if(currentUser){
-  showModal(`<div class="modalTop"><h3>Tài khoản</h3><button class="secondary small" onclick="closeModal()">Đóng</button></div><p>Xin chào <b>${esc(currentUser)}</b></p><div class="inline"><button class="secondary" onclick="closeModal();logoutUser()">Đăng xuất</button></div>`);return;
+  showModal(`<div class="modalTop"><h3>Tài khoản</h3><button class="secondary small" onclick="closeModal()">Đóng</button></div><p>Đã đăng nhập: <b>${esc(authEmail)}</b></p><p>Vai trò: <b>${esc(siteRole)}</b></p><div class="inline"><button class="secondary" onclick="closeModal();logoutUser()">Đăng xuất</button></div>`);return;
  }
- showModal(`<div class="modalTop"><h3>Đăng nhập / Tạo tài khoản</h3><button class="secondary small" onclick="closeModal()">Đóng</button></div><div class="filters"><button class="active" onclick="accountForm('login')">Đăng nhập</button><button onclick="accountForm('register')">Tạo tài khoản</button></div><div id="accountForm"></div><p class="mini">Tài khoản được xác thực bằng Supabase. Tên đăng nhập phải từ 3 ký tự; mật khẩu từ 8 ký tự.</p>`);
+ showModal(`<div class="modalTop"><h3>Đăng nhập / Tạo tài khoản</h3><button class="secondary small" onclick="closeModal()">Đóng</button></div><div class="filters"><button class="active" onclick="accountForm('login')">Đăng nhập</button><button onclick="accountForm('register')">Tạo tài khoản</button></div><div id="accountForm"></div><p class="mini">Sử dụng Gmail thật để đăng ký/đăng nhập. Mật khẩu tối thiểu 8 ký tự. Super Admin đầu tiên phải đăng ký đúng Gmail được khai báo trong SQL bootstrap.</p>`);
  accountForm('login');
 }
 function accountForm(mode){
  const root=document.getElementById('accountForm');if(!root)return;
- root.innerHTML=`<label>Tên đăng nhập</label><input id="au" autocomplete="username" placeholder="Tên đăng nhập"><label>Mật khẩu</label><input id="ap" type="password" autocomplete="${mode==='register'?'new-password':'current-password'}" placeholder="Ít nhất 8 ký tự"><button style="margin-top:12px" onclick="${mode==='register'?'doRegister()':'doLogin()'}">${mode==='register'?'Tạo tài khoản':'Đăng nhập'}</button>`;
+ root.innerHTML=`<label>Gmail</label><input id="au" type="email" autocomplete="email" placeholder="name@gmail.com"><label>Mật khẩu</label><input id="ap" type="password" autocomplete="${mode==='register'?'new-password':'current-password'}" placeholder="Ít nhất 8 ký tự"><button style="margin-top:12px" onclick="${mode==='register'?'doRegister()':'doLogin()'}">${mode==='register'?'Tạo tài khoản':'Đăng nhập'}</button>`;
 }
 async function doRegister(){
- const u=document.getElementById('au').value.trim(),p=document.getElementById('ap').value;
- if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(u)||p.length<8)return toast('Tên đăng nhập 3–24 ký tự (chữ/số/._-), mật khẩu ít nhất 8 ký tự.');
+ const email=document.getElementById('au').value.trim().toLowerCase(),p=document.getElementById('ap').value;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||p.length<8)return toast('Nhập Gmail hợp lệ và mật khẩu ít nhất 8 ký tự.');
  if(!supabaseClient)return toast('Supabase chưa tải được. Kiểm tra mạng.');
- const email=usernameEmail(u);
- const {data,error}=await supabaseClient.auth.signUp({email,password:p,options:{data:{username:u}}});
+ const {data,error}=await supabaseClient.auth.signUp({email,password:p,options:{data:{full_name:email.split('@')[0]}}});
  if(error)return toast('Không tạo được tài khoản: '+error.message);
- if(data.user){
-  const {error:profileError}=await supabaseClient.from('profiles').insert({id:data.user.id,username:u,role:'user'});
-  if(profileError)console.warn('Không lưu được hồ sơ:',profileError.message);
- }
- if(data.session){currentUser=u;localStorage.setItem('ongdk_user',u);closeModal();renderAll();toast('Tạo tài khoản thành công.');}
- else toast('Đã gửi yêu cầu tạo tài khoản. Nếu Supabase yêu cầu xác nhận email, cần tắt xác nhận email trong Supabase Auth hoặc dùng email thật.');
+ if(data.session){authEmail=email;currentUser=email;await refreshAuthAndRole();closeModal();toast('Tạo tài khoản thành công.');}
+ else toast('Đã gửi yêu cầu đăng ký. Hãy xác nhận email nếu Supabase bật xác nhận email, sau đó đăng nhập.');
 }
 async function doLogin(){
- const u=document.getElementById('au').value.trim(),p=document.getElementById('ap').value;
- if(!u||!p)return toast('Nhập tên đăng nhập và mật khẩu.');
+ const email=document.getElementById('au').value.trim().toLowerCase(),p=document.getElementById('ap').value;
+ if(!email||!p)return toast('Nhập Gmail và mật khẩu.');
  if(!supabaseClient)return toast('Supabase chưa tải được. Kiểm tra mạng.');
- const {data,error}=await supabaseClient.auth.signInWithPassword({email:usernameEmail(u),password:p});
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:p});
  if(error)return toast('Đăng nhập thất bại: '+error.message);
- currentUser=data.user?.user_metadata?.username||u;
- localStorage.setItem('ongdk_user',currentUser);closeModal();renderAll();toast('Đăng nhập thành công.');
+ authEmail=data.user?.email||email;currentUser=authEmail;
+ await refreshAuthAndRole();closeModal();toast('Đăng nhập thành công.');
 }
 async function logoutUser(){
  if(supabaseClient)await supabaseClient.auth.signOut();
- currentUser='';localStorage.removeItem('ongdk_user');renderAll();toast('Đã đăng xuất.');
+ authEmail='';currentUser='';siteRole='customer';renderAll();updateAdminVisibility();toast('Đã đăng xuất.');
 }
 function showModal(content){const r=document.getElementById('modalRoot');r.innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal">${content}</div></div>`;r.classList.remove('hidden')}
 function closeModal(){document.getElementById('modalRoot').classList.add('hidden');document.getElementById('modalRoot').innerHTML=''}
@@ -128,8 +298,9 @@ function createOrder(id,idx){const p=db.products.find(x=>x.id===id),v=p?.variant
 function dateStr(s){try{return new Date(s).toLocaleString('vi-VN')}catch(e){return s}}
 function renderMine(){const orders=db.orders.filter(o=>o.username===currentUser);document.getElementById('statOrders').textContent=orders.length;document.getElementById('myOrders').innerHTML=!currentUser?'<p class="muted">Đăng nhập để xem đơn hàng và địa chỉ giao hàng.</p>':orders.length?`<div class="tableWrap"><table><thead><tr><th>Mã đơn / sản phẩm</th><th>Số lượng</th><th>Tổng tiền</th><th>Địa chỉ</th><th>Trạng thái</th></tr></thead><tbody>${orders.map(o=>`<tr><td><b>${esc(o.id)}</b><br>${esc(o.productName)}<br><span class="muted">${esc(o.variantName)}</span></td><td>${o.qty}</td><td>${money(o.total)}</td><td>${esc(o.name)} · ${esc(o.phone)}<br>${esc(o.address)}<br><small>${esc(o.note)}</small></td><td><span class="status ${o.status==='approved'?'ok':'wait'}">${o.status==='approved'?'Đã duyệt':o.status==='rejected'?'Từ chối':'Chờ duyệt'}</span>${o.status==='rejected'?'<br>'+esc(o.reason||''):''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Bạn chưa có đơn hàng.</p>';
 }
-function renderAll(){document.getElementById('accountBtn').textContent=currentUser?currentUser:'Đăng nhập';document.getElementById('statProducts').textContent=db.products.filter(p=>p.active).length;document.getElementById('statStock').textContent=db.products.reduce((s,p)=>s+p.variants.reduce((a,v)=>a+(Number(v.stock)||0),0),0);document.getElementById('year').textContent=new Date().getFullYear();renderProducts();renderMine();}
+function renderAll(){document.getElementById('accountBtn').textContent=currentUser?(authEmail||currentUser):'Đăng nhập';document.getElementById('statProducts').textContent=db.products.filter(p=>p.active).length;document.getElementById('statStock').textContent=db.products.reduce((s,p)=>s+p.variants.reduce((a,v)=>a+(Number(v.stock)||0),0),0);document.getElementById('year').textContent=new Date().getFullYear();renderProducts();renderMine();}
 renderAll();
-checkSupabaseConnection();
+updateAdminVisibility();
+(async()=>{await refreshAuthAndRole();await loadSiteSettings();await checkSupabaseConnection();})();
 </script>
 </body></html>
