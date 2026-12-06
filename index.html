@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#741b1b">
-  <meta name="description" content="Ống Chuyên Dụng - nhiều kích thước đường kính từ 3 đến 6 inch. Liên hệ Zalo để đặt hàng.">
-  <title>Ống Chuyên Dụng | Bảng giá & Đặt hàng</title>
+  <meta name="description" content="Ống Chuyên Dụng ĐK - thông tin sản phẩm, kích thước 3 đến 6 inch, bảng giá tham khảo và liên hệ tư vấn.">
+  <title>Ống Chuyên Dụng ĐK | Sản phẩm & Bảng giá</title>
   <style>
     :root{--red:#791f20;--deep:#421719;--gold:#e8bd65;--cream:#fff8e9;--ink:#2b2420}
     *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -27,8 +27,25 @@
     .btn-gold{background:linear-gradient(135deg,#f5d58e,#dba94e);color:#421719;box-shadow:0 8px 22px #17070733}
     .btn-outline{border:1px solid #e9c77e;color:#fff2d4}
     .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
-    .petal{position:absolute;top:-20px;color:#f3c96e;opacity:.75;pointer-events:none;animation:fall linear infinite}
-    @keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}10%{opacity:.8}100%{transform:translateY(650px) rotate(420deg);opacity:0}}
+    /* Ánh sáng vàng lấp lánh thay cho hiệu ứng hoa rơi */
+    .sparkles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .sparkles i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe4a0;box-shadow:0 0 12px 4px #ffd36b88;opacity:0;animation:twinkle 4.8s ease-in-out infinite}
+    .sparkles i:nth-child(1){left:8%;top:22%;animation-delay:.2s}.sparkles i:nth-child(2){left:28%;top:72%;animation-delay:1.4s}.sparkles i:nth-child(3){left:48%;top:18%;animation-delay:2.1s}.sparkles i:nth-child(4){left:70%;top:62%;animation-delay:.8s}.sparkles i:nth-child(5){left:90%;top:30%;animation-delay:2.8s}.sparkles i:nth-child(6){left:58%;top:85%;animation-delay:3.4s}
+    @keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}45%{opacity:.9;transform:scale(1.35)}70%{opacity:.25;transform:scale(.7)}}
+    .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#f6d58c,#fff1c8);z-index:100;box-shadow:0 0 10px #f5d58c}
+    .navlinks{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+    .navlink{transition:color .2s}.navlink:hover{color:#f3cf83}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+    .info-panel{background:#fff;border:1px solid #f0dfc1;border-radius:18px;padding:24px;box-shadow:0 9px 28px #6d3b1410}
+    .info-panel h3{color:#742326;margin:0 0 10px;font-size:19px}
+    .info-panel p,.info-panel li{color:#75675b;line-height:1.75;font-size:14px}
+    .info-panel ul{padding-left:20px;margin-bottom:0}
+    .safety{background:#fff7e8;border:1px solid #efd6a6;border-left:5px solid #b77a27;border-radius:14px;padding:18px 20px;margin-top:22px;color:#634b2e;line-height:1.7;font-size:14px}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .back-top{position:fixed;right:20px;bottom:78px;width:42px;height:42px;border:0;border-radius:50%;background:#4a1719;color:#fff;font-size:20px;box-shadow:0 5px 18px #32141644;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;z-index:19}
+    .back-top.show{opacity:1;pointer-events:auto}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sparkles i{animation:none;opacity:.35}.reveal{opacity:1;transform:none;transition:none}}
     .section{max-width:1120px;margin:auto;padding:65px 22px}
     .section-head{text-align:center;margin-bottom:32px}
     .kicker{color:#a36b27;font-weight:800;letter-spacing:2px;font-size:12px;text-transform:uppercase}
@@ -46,6 +63,16 @@
     .photos figure{margin:0;background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 22px #43231312}
     .photos img{display:block;width:100%;height:250px;object-fit:cover}
     .photos figcaption{padding:12px 15px;font-weight:700;color:#60463a;font-size:14px}
+    .color-groups{display:grid;gap:22px}
+    .color-group{background:#fff;border:1px solid #f0dfc1;border-radius:18px;padding:20px;box-shadow:0 8px 22px #43231310}
+    .color-group h3{display:flex;align-items:center;gap:10px;margin:0;color:#742326;font-size:20px}
+    .color-group>p{margin:7px 0 16px;color:#75675b;font-size:14px}
+    .color-dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid #b9aa98}
+    .color-dot.black{background:#171717}.color-dot.orange{background:#e87524}.color-dot.yellow{background:#f0c928}
+    .color-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .color-photos figure{margin:0;background:#fffaf1;border-radius:13px;overflow:hidden}
+    .color-photos img{display:block;width:100%;height:250px;object-fit:cover}
+    .color-photos figcaption{padding:11px 13px;font-weight:700;color:#60463a;font-size:14px}
     .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
     .benefit{padding:22px;border-radius:16px;background:#fff;border:1px solid #f0e2ca}
     .benefit b{display:block;color:#742326;margin-bottom:7px}
@@ -54,48 +81,66 @@
     .contact h2{color:#fff2d6}.contact p{color:#f3dfc7;line-height:1.7}
     footer{background:#321416;color:#d9c3ad;text-align:center;padding:20px;font-size:12px}
     .float-zalo{position:fixed;right:18px;bottom:18px;z-index:20;background:#087be5;color:white;border-radius:50px;padding:13px 18px;font-weight:850;box-shadow:0 8px 25px #001b3c55}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-img img{height:300px}.prices{grid-template-columns:repeat(2,1fr)}.photos{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:1fr}}
-    @media(max-width:480px){nav{padding:15px}.navlink{font-size:12px}.hero{padding:40px 18px 55px}.hero-img img{height:250px}.section{padding:48px 17px}.prices{gap:10px}.price-card{padding:22px 10px}.price{font-size:29px}.photos{grid-template-columns:1fr}.photos img{height:260px}}
+    @media(max-width:800px){.color-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:12px}.navlink{font-size:12px}.intro-grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding-top:48px}.hero-img img{height:300px}.prices{grid-template-columns:repeat(2,1fr)}.photos{grid-template-columns:repeat(2,1fr)}.benefits{grid-template-columns:1fr}}
+    @media(max-width:480px){nav{padding:15px;align-items:flex-start;flex-direction:column}.navlinks{gap:14px}.navlink{font-size:11px}.hero{padding:40px 18px 55px}.hero-img img{height:250px}.section{padding:48px 17px}.prices{gap:10px}.price-card{padding:22px 10px}.price{font-size:29px}.photos{grid-template-columns:1fr}.photos img{height:260px}}
   </style>
 </head>
 <body>
-  <div class="top">🌼 CHÀO XUÂN • KÍNH CHÚC QUÝ KHÁCH AN KHANG, THỊNH VƯỢNG 🌼</div>
   <header>
-    <nav><div class="brand">ỐNG <span>CHUYÊN DỤNG</span></div><a class="navlink" href="#bang-gia">BẢNG GIÁ　|　</a><a class="navlink" href="#lien-he">LIÊN HỆ</a></nav>
+    <nav><div class="brand">ỐNG <span>CHUYÊN DỤNG ĐK</span></div><div class="navlinks"><a class="navlink" href="#gioi-thieu">GIỚI THIỆU</a><a class="navlink" href="#bang-gia">BẢNG GIÁ</a><a class="navlink" href="#hinh-anh">HÌNH ẢNH</a><a class="navlink" href="#lien-he">LIÊN HỆ</a></div></nav>
+    <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="hero">
       <div>
-        <div class="eyebrow">Sản phẩm • Kích thước đa dạng</div>
-        <h1>ỐNG CHUYÊN DỤNG<br><span style="color:#f1cc7d">Bền chắc – Đúng nhu cầu</span></h1>
-        <p>Cung cấp các loại ống chuyên dụng với nhiều đường kính lựa chọn. Xem bảng giá tham khảo và liên hệ trực tiếp qua Zalo để được tư vấn, xác nhận hàng và đặt mua.</p>
-        <div class="actions"><a class="btn btn-gold" href="#bang-gia">XEM BẢNG GIÁ</a><a class="btn btn-outline" href="https://zalo.me/0344771782" target="_blank" rel="noopener">NHẮN ZALO NGAY</a></div>
+        <h1>ỐNG CHUYÊN DỤNG</h1>
+        <p>Tham khảo các mẫu ống chuyên dụng theo đường kính, xem giá từng loại và liên hệ để được xác nhận quy cách, tình trạng sản phẩm trước khi đặt hàng.</p>
+        <div class="actions"><a class="btn btn-gold" href="#bang-gia">XEM SẢN PHẨM & GIÁ</a><a class="btn btn-outline" href="#hinh-anh">XEM HÌNH ẢNH</a><a class="btn btn-outline" href="https://zalo.me/0344771782" target="_blank" rel="noopener">NHẮN ZALO NGAY</a></div>
       </div>
       <div class="hero-img"><img src="images/ong-den-1.jpg" alt="Ống chuyên dụng màu đen"></div>
     </div>
   </header>
 
   <main>
+
     <section class="section" id="bang-gia">
-      <div class="section-head"><div class="kicker">Bảng giá sản phẩm</div><h2>Chọn kích thước phù hợp</h2><p class="sub">Giá hiển thị theo thông tin cung cấp. Bấm “Mua ngay” để chuyển đến Zalo và xác nhận đơn hàng.</p></div>
+      <div class="section-head reveal"><div class="kicker">Bảng giá sản phẩm</div><h2>Kích thước & giá tham khảo</h2><p class="sub">Giá hiển thị theo thông tin bạn cung cấp. Vui lòng xác nhận quy cách, tình trạng hàng và tính phù hợp với đơn vị cung cấp trước khi đặt mua.</p></div>
       <div class="prices">
-        <article class="price-card"><div class="diameter">ĐƯỜNG KÍNH 3 INCH</div><div class="price">150.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
-        <article class="price-card"><div class="diameter">ĐƯỜNG KÍNH 4 INCH</div><div class="price">250.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
-        <article class="price-card"><div class="diameter">ĐƯỜNG KÍNH 5 INCH</div><div class="price">350.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
-        <article class="price-card"><div class="diameter">ĐƯỜNG KÍNH 6 INCH</div><div class="price">450.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
+        <article class="price-card"><div class="diameter">3 INH</div><div class="price">150.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
+        <article class="price-card"><div class="diameter">4 INH</div><div class="price">250.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
+        <article class="price-card"><div class="diameter">5 INH</div><div class="price">350.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
+        <article class="price-card"><div class="diameter">6 INH</div><div class="price">450.000đ</div><div class="unit">/ sản phẩm</div><div class="actions"><a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA NGAY</a></div></article>
       </div>
       <p class="note">* Đơn giá theo thông tin khách hàng cung cấp. Vui lòng nhắn Zalo để xác nhận giá, quy cách và phí vận chuyển.</p>
     </section>
 
-    <section class="gallery">
+    <section class="gallery" id="hinh-anh">
       <div class="section">
-        <div class="section-head"><div class="kicker">Hình ảnh thực tế</div><h2>Sản phẩm ống chuyên dụng</h2><p class="sub">Một số hình ảnh sản phẩm và các kích thước được cung cấp.</p></div>
-        <div class="photos">
-          <figure><img src="images/ong-den-1.jpg" alt="Các ống chuyên dụng màu đen"><figcaption>Ống chuyên dụng màu đen</figcaption></figure>
-          <figure><img src="images/ong-den-2.jpg" alt="Nhiều ống được xếp cùng nhau"><figcaption>Nhiều kích thước sản phẩm</figcaption></figure>
-          <figure><img src="images/ong-den-3.jpg" alt="Nhìn từ miệng ống"><figcaption>Hình ảnh miệng ống</figcaption></figure>
-          <figure><img src="images/ong-den-4.jpg" alt="Ống màu cam và màu đen"><figcaption>Mẫu ống màu cam và đen</figcaption></figure>
-          <figure><img src="images/ong-mau.jpg" alt="Ống màu vàng"><figcaption>Mẫu ống màu vàng</figcaption></figure>
+        <div class="section-head"><div class="kicker">Hình ảnh thực tế</div><h2>Hình ảnh Ống Chuyên Dụng ĐK</h2><p class="sub">Một số hình ảnh sản phẩm và các kích thước được cung cấp.</p></div>
+        <div class="color-groups reveal">
+          <article class="color-group">
+            <h3><span class="color-dot black"></span>Ống màu đen</h3>
+            <p>Các hình ảnh sản phẩm màu đen.</p>
+            <div class="color-photos">
+              <figure><img src="images/ong-den-1.jpg" alt="Các ống chuyên dụng màu đen"><figcaption>Mẫu ống màu đen</figcaption></figure>
+              <figure><img src="images/ong-den-2.jpg" alt="Nhiều ống màu đen xếp thành lô"><figcaption>Sản phẩm xếp theo lô</figcaption></figure>
+              <figure><img src="images/ong-den-3.jpg" alt="Nhìn từ miệng các ống màu đen"><figcaption>Hình ảnh miệng ống</figcaption></figure>
+            </div>
+          </article>
+          <article class="color-group">
+            <h3><span class="color-dot orange"></span>Ống màu cam</h3>
+            <p>Hình ảnh mẫu ống màu cam.</p>
+            <div class="color-photos">
+              <figure><img src="images/ong-den-4.jpg" alt="Ống màu cam đặt cạnh ống màu đen"><figcaption>Mẫu ống màu cam</figcaption></figure>
+            </div>
+          </article>
+          <article class="color-group">
+            <h3><span class="color-dot yellow"></span>Ống màu vàng</h3>
+            <p>Hình ảnh mẫu ống màu vàng.</p>
+            <div class="color-photos">
+              <figure><img src="images/ong-mau.jpg" alt="Mẫu ống màu vàng"><figcaption>Mẫu ống màu vàng</figcaption></figure>
+            </div>
+          </article>
         </div>
-        <div class="benefits">
+        <div class="benefits reveal">
           <div class="benefit"><b>Đa dạng đường kính</b><p>Có các lựa chọn 3, 4, 5 và 6 inch theo bảng giá.</p></div>
           <div class="benefit"><b>Tư vấn trực tiếp</b><p>Trao đổi qua Zalo để chọn đúng kích thước và nhu cầu sử dụng.</p></div>
           <div class="benefit"><b>Đặt hàng thuận tiện</b><p>Chạm nút mua để mở Zalo và liên hệ người bán.</p></div>
@@ -103,24 +148,51 @@
       </div>
     </section>
 
-    <section class="contact" id="lien-he">
+    <section class="section" id="gioi-thieu">
+      <div class="section-head reveal"><div class="kicker">Tìm hiểu sản phẩm</div><h2>Giới thiệu Ống Chuyên Dụng ĐK</h2><p class="sub">Thông tin tổng quan về sản phẩm, quy cách và những điểm cần kiểm tra trước khi lựa chọn.</p></div>
+      <div class="intro-grid">
+        <article class="info-panel reveal"><h3>Giới thiệu chung</h3><p>Ống phóng pháo hoa là bộ phận dạng ống thuộc hệ thống thiết bị trình diễn pháo hoa chuyên dụng. Tùy thiết kế và mục đích sử dụng, sản phẩm có thể đóng vai trò làm bộ phận chứa/định hướng cho loại pháo tương thích trong hệ thống được thiết kế và kiểm định phù hợp.</p><p><strong>Lưu ý:</strong> Chỉ tên gọi hoặc đường kính ống không đủ để xác định khả năng tương thích, tiêu chuẩn chịu lực hay mục đích sử dụng của sản phẩm.</p></article>
+        <article class="info-panel reveal"><h3>Thông tin nên kiểm tra khi chọn mua</h3><ul><li>Vật liệu, tình trạng và nguồn gốc xuất xứ.</li><li>Đường kính, chiều dài và quy cách do nhà cung cấp công bố.</li><li>Tài liệu kỹ thuật, tiêu chuẩn và phạm vi sử dụng được phép.</li><li>Chứng từ hàng hóa và hướng dẫn an toàn từ đơn vị có thẩm quyền.</li></ul></article>
+      </div>
+      <div class="safety reveal"><strong>Quan trọng về an toàn và pháp luật:</strong> Không tự chế, sửa đổi hoặc sử dụng ống với pháo/thuốc pháo không rõ nguồn gốc. Không coi ống bán rời là thiết bị được phép dùng cho mọi loại pháo. Việc tổ chức, sử dụng pháo hoa nổ và thiết bị liên quan phải thuộc trường hợp, đơn vị được pháp luật cho phép. Tham khảo hướng dẫn của <a href="https://mps.gov.vn/hoi-dap/chi-tiet-cau-hoi/6d8ad8b2-e924-49df-a63e-ff7bf4f654be?page=%2F" target="_blank" rel="noopener"><u>Bộ Công an</u></a>.</div>
+    </section>
+
+
+    <section class="contact reveal" id="lien-he">
       <div class="kicker" style="color:#f2cb79">Đặt hàng & tư vấn</div>
       <h2>Quý khách cần loại ống nào?</h2>
       <p>Liên hệ Zalo để được tư vấn kích thước, xác nhận giá và đặt hàng nhanh chóng.</p>
       <a class="btn btn-gold" href="https://zalo.me/0344771782" target="_blank" rel="noopener">MUA HÀNG QUA ZALO · 0344 771 782</a>
     </section>
   </main>
-  <footer>© 2026 ỐNG CHUYÊN DỤNG • Website giới thiệu sản phẩm</footer>
+  <footer>© 2026 ỐNG CHUYÊN DỤNG ĐK • Website giới thiệu sản phẩm<br>Thông tin kích thước và giá cần được nhà cung cấp xác nhận trước khi giao dịch.</footer>
   <a class="float-zalo" href="https://zalo.me/0344771782" target="_blank" rel="noopener" aria-label="Liên hệ Zalo">Zalo · Mua ngay</a>
-  <!-- Hiệu ứng cánh hoa Sakura: thư viện mã nguồn mở yzhanWeather (MIT).
-       GitHub: https://github.com/mantoufan/yzhanWeather
-       CDN theo hướng dẫn chính thức trong README của dự án. -->
-  <script src="https://cdn.jsdelivr.net/npm/yzhanweather@latest/docs/yzhanweather.min.js"></script>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <button class="back-top" id="backTop" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
   <script>
-    // Hiệu ứng hoa rơi phủ toàn trang; giảm mật độ để nhẹ trên điện thoại.
-    if (typeof YZhanWeather !== "undefined") {
-      const tetFlowers = new YZhanWeather();
-      tetFlowers.run("sakura", { maxDuration: 16 });
+    // Hiệu ứng cuộn: thanh tiến trình, hiện nội dung khi đi tới và nút về đầu trang.
+    const progress = document.getElementById('scrollProgress');
+    const backTop = document.getElementById('backTop');
+    function updateScrollUI(){
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = max > 0 ? (window.scrollY / max) * 100 : 0;
+      progress.style.width = percent + '%';
+      backTop.classList.toggle('show', window.scrollY > 420);
+    }
+    window.addEventListener('scroll', updateScrollUI, {passive:true});
+    updateScrollUI();
+    backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+        });
+      }, {threshold:0.12});
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
     }
   </script>
 </body>
